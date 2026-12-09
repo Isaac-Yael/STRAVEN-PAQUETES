@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SPIKE DAY 12·12 — Registro | STRAVEN</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/webp" href="img/logo_ch.webp">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+/* =========================================================
+   SPIKE DAY 12·12 — página independiente (sin scroll)
+   Usa las variables, botones y tarjetas de css/styles.css
+   ========================================================= */
+html, body{ height:100%; overflow:hidden; }
+body{ min-height:0; height:100vh; height:100dvh; display:flex; flex-direction:column; }
+@supports (height:100dvh){ body{ height:100dvh; } }
+
+.sd-top{
+  flex:none; display:flex; align-items:center; justify-content:space-between;
+  padding: max(env(safe-area-inset-top), 10px) 20px 0;
+  height: clamp(44px, 8dvh, 60px);
+  position:relative; z-index:2;
+}
+.sd-top img{ height: clamp(22px, 4.2dvh, 30px); width:auto; }
+.sd-top .header-tag{ display:block; }
+
+.sd-main{
+  flex:1; min-height:0; position:relative; z-index:1;
+  display:flex; flex-direction:column; justify-content:center;
+  width:100%; max-width:460px; margin:0 auto;
+  padding: 0 20px max(env(safe-area-inset-bottom), 12px);
+  gap: clamp(8px, 2dvh, 18px);
+  overflow-y:auto; scrollbar-width:none;
+  padding-top:0;
+}
+.sd-main::-webkit-scrollbar{ display:none; }
+.sd-main > *{ flex:none; }
+
+/* ---------- Encabezado ---------- */
+.sd-hero{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.sd-pill{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size: clamp(10px, 1.7dvh, 11.5px); font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  color: var(--green); background: var(--green-glow);
+  border:1px solid rgba(166,255,26,.35); border-radius: var(--radius-pill);
+  padding: 5px 10px;
+}
+.sd-pill svg{ width:13px; height:13px; flex:none; }
+.sd-title{
+  margin-top: clamp(6px, 1.4dvh, 12px);
+  font-size: min(clamp(30px, 6.6dvh, 48px), 10.8vw); font-weight:800; line-height:.95; white-space:nowrap;
+  letter-spacing:-.02em; text-transform:uppercase;
+}
+.sd-title span{ display:block; color: var(--green); }
+.sd-sub{
+  margin-top: clamp(6px, 1.4dvh, 12px);
+  font-size: clamp(13.5px, 2.2dvh, 15.5px); color: var(--text-dim); line-height:1.35;
+  max-width: 30ch;
+}
+.sd-sub b{ color: var(--text); font-weight:700; }
+
+.sd-burst{
+  --b: clamp(66px, 11.5dvh, 100px);
+  position:relative; flex:none;
+  width: var(--b); aspect-ratio:1;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 0 18px rgba(166,255,26,.35));
+}
+.sd-burst svg{ position:absolute; inset:0; width:100%; height:100%; }
+.sd-burst-txt{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:#0a0a0a; font-weight:800; line-height:.9; letter-spacing:-.03em; text-align:center;
+}
+.sd-burst-txt small{ font-size: calc(var(--b) * .1); letter-spacing:.1em; text-transform:uppercase; margin-bottom:2px; font-weight:800; }
+.sd-burst-txt strong{ font-size: calc(var(--b) * .225); }
+
+/* ---------- Tarjeta / formulario ---------- */
+.sd-card{
+  background: var(--bg-elev);
+  border:1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: clamp(12px, 2.4dvh, 20px) 16px clamp(10px, 2dvh, 16px);
+}
+.sd-field{ display:block; }
+.sd-field + .sd-field{ margin-top: clamp(2px, .6dvh, 6px); }
+.sd-label{
+  display:block; margin-bottom:5px;
+  font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color: var(--text-faint);
+}
+.sd-input{
+  width:100%; height: clamp(44px, 6.6dvh, 52px);
+  background: var(--bg-soft); color: var(--text);
+  border:1px solid var(--border); border-radius: var(--radius-md);
+  padding: 0 14px; font: inherit; font-size:16px; /* 16px evita el zoom de iOS */
+  outline:none; transition: border-color .15s, box-shadow .15s;
+  -webkit-appearance:none; appearance:none;
+}
+.sd-input::placeholder{ color: var(--text-faint); }
+.sd-input:focus{ border-color: var(--green); box-shadow: 0 0 0 3px var(--green-glow); }
+.sd-input[aria-invalid="true"]{ border-color:#ff5d5d; box-shadow: 0 0 0 3px rgba(255,93,93,.14); }
+.sd-err{
+  display:block; min-height:15px; margin-top:3px;
+  font-size:12px; font-weight:600; color:#ff7b7b; line-height:1.2;
+}
+.sd-trap{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+
+.sd-submit{
+  width:100%; margin-top: clamp(2px, .8dvh, 6px);
+  padding: clamp(13px, 2.2dvh, 17px) 26px; font-size:16px;
+}
+.sd-note{
+  margin-top: clamp(7px, 1.4dvh, 11px);
+  font-size:11.5px; line-height:1.3; color: var(--text-faint); text-align:center;
+  min-height:2.6em;
+}
+.sd-note.is-error{ color:#ff7b7b; font-weight:600; }
+.sd-note a{ text-decoration:underline; }
+
+.sd-spinner{
+  width:16px; height:16px; border-radius:50%;
+  border:2.5px solid rgba(10,10,10,.25); border-top-color:#0a0a0a;
+  animation: sd-spin .7s linear infinite; display:none;
+}
+.is-loading .sd-spinner{ display:inline-block; }
+@keyframes sd-spin{ to{ transform:rotate(360deg); } }
+
+/* ---------- Cupón (pantalla 2) ---------- */
+.sd-view[hidden]{ display:none; }
+.sd-view{ display:flex; flex-direction:column; gap: clamp(8px, 1.8dvh, 14px); animation: sd-in .35s ease both; }
+@keyframes sd-in{ from{ opacity:0; transform: translateY(10px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .sd-view{ animation:none; } .sd-spinner{ animation-duration:1.6s; } }
+
+.sd-ok{ display:flex; align-items:center; gap:8px; font-weight:800; font-size: clamp(15px, 2.6dvh, 18px); }
+.sd-ok i{
+  flex:none; width:24px; height:24px; border-radius:50%; background: var(--green); color:#0a0a0a;
+  display:grid; place-items:center;
+}
+.sd-ok i svg{ width:14px; height:14px; }
+.sd-ok small{ display:block; font-weight:600; font-size:12.5px; color: var(--text-dim); margin-top:1px; }
+
+/* Vista previa: la altura disponible se reparte y la imagen se ajusta sin scroll */
+.sd-preview{
+  flex:1 1 auto; min-height:120px; display:flex; justify-content:center; align-items:center;
+  height: calc(100dvh - 300px); max-height: 62dvh;
+}
+.sd-preview img{
+  height:100%; width:auto; max-width:100%; object-fit:contain;
+  border-radius: 14px; border:1px solid #3a4a16;
+  box-shadow: var(--shadow-card), 0 0 40px -12px var(--green-glow);
+  -webkit-touch-callout: default; -webkit-user-select:none; user-select:none;
+}
+.sd-actions{ display:flex; flex-direction:column; gap:8px; }
+.sd-actions .btn{ padding: clamp(13px, 2.2dvh, 17px) 22px; font-size:16px; }
+.sd-actions .btn-secondary{ padding-top:11px; padding-bottom:11px; font-size:14px; }
+.sd-dl-note{ font-size:11.5px; color: var(--text-faint); text-align:center; line-height:1.3; min-height:1.3em; }
+
+/* Promo (pantalla 1) */
+.sd-promo{
+  font-size: clamp(13.5px, 2.2dvh, 15.5px); color: var(--text-dim); line-height:1.3;
+}
+.sd-promo b{ color: var(--text); font-weight:800; }
+.sd-promo em{ font-style:normal; color: var(--green); font-weight:800; }
+.sd-rules{
+  font-size:11px; line-height:1.3; color: var(--text-faint); text-align:center;
+}
+
+/* Overlay "Guardar imagen" (iPhone) */
+.sd-save{
+  position:fixed; inset:0; z-index:100; background: rgba(10,10,10,.96);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  padding: max(env(safe-area-inset-top),16px) 20px max(env(safe-area-inset-bottom),16px);
+}
+.sd-save[hidden]{ display:none; }
+.sd-save img{ max-width:100%; max-height:66dvh; width:auto; height:auto; border-radius:14px; border:1px solid #3a4a16; }
+.sd-save p{ text-align:center; font-weight:700; font-size:15px; line-height:1.35; max-width:30ch; }
+.sd-save p b{ color: var(--green); }
+
+/* Pantallas bajitas (iPhone SE con barras del navegador, teclado abierto) */
+@media (max-height: 600px){
+  .sd-pill{ display:none; }
+  .sd-note{ min-height:0; }
+  .sd-err{ min-height:14px; margin-top:2px; }
+}
+@media (max-height: 520px){
+  .sd-hero .sd-burst{ --b:58px; }
+  .sd-rules{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="sd-top">
+  <img src="img/logo.webp" alt="STRAVEN">
+  <span class="header-tag">Tienda física</span>
+</header>
+
+<main class="sd-main">
+
+  <!-- ============ PANTALLA 1: REGISTRO ============ -->
+  <section id="view-form" class="sd-view" aria-labelledby="sd-h1">
+    <div class="sd-hero">
+      <div>
+        <span class="sd-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+          Solo en tienda · 12 dic
+        </span>
+        <h1 class="sd-title" id="sd-h1">Spike Day <span>12·12</span></h1>
+      </div>
+      <div class="sd-burst" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><polygon fill="#a6ff1a" points="50.0,0.0 59.1,10.0 71.7,5.0 75.6,17.9 89.1,18.8 86.9,32.2 98.7,38.9 91.0,50.0 98.7,61.1 86.9,67.8 89.1,81.2 75.6,82.1 71.7,95.0 59.1,90.0 50.0,100.0 40.9,90.0 28.3,95.0 24.4,82.1 10.9,81.2 13.1,67.8 1.3,61.1 9.0,50.0 1.3,38.9 13.1,32.2 10.9,18.8 24.4,17.9 28.3,5.0 40.9,10.0"/></svg>
+        <div class="sd-burst-txt"><small>Desc.</small><strong>5%+3%</strong></div>
+      </div>
+    </div>
+
+    <p class="sd-promo"><b>5% de descuento</b> <em>+ 3% adicional</em> pagando en efectivo, en paquetes o docenas.</p>
+
+    <form id="sd-form" class="sd-card" novalidate autocomplete="on">
+      <label class="sd-field" for="sd-nombre">
+        <span class="sd-label">Nombre completo</span>
+        <input class="sd-input" id="sd-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words"
+               enterkeyhint="next" maxlength="80" placeholder="Nombre y apellido" aria-describedby="err-nombre" required>
+        <span class="sd-err" id="err-nombre" role="alert"></span>
+      </label>
+
+      <label class="sd-field" for="sd-tel">
+        <span class="sd-label">Número de celular</span>
+        <input class="sd-input" id="sd-tel" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national"
+               enterkeyhint="done" placeholder="55 1234 5678" aria-describedby="err-tel" required>
+        <span class="sd-err" id="err-tel" role="alert"></span>
+      </label>
+
+      <!-- Campo trampa anti-bots (las personas no lo ven) -->
+      <input class="sd-trap" type="text" name="website" id="sd-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" class="btn btn-primary sd-submit" id="sd-submit">
+        <span class="sd-spinner" aria-hidden="true"></span>
+        <span id="sd-submit-txt">Obtener mi cupón</span>
+      </button>
+      <p class="sd-note" id="sd-note">Usamos tus datos solo para tu cupón del Spike Day y para contactarte.</p>
+    </form>
+    <p class="sd-rules">Válido solo el sábado 12 de diciembre en tienda física. No aplica sobre promociones ni liquidaciones ya activas.</p>
+  </section>
+
+  <!-- ============ PANTALLA 2: CUPÓN ============ -->
+  <section id="view-coupon" class="sd-view" hidden aria-live="polite">
+    <div class="sd-ok">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>
+      <div><span id="sd-ok-title">¡Listo, ya estás registrado!</span>
+        <small id="sd-ok-sub">Descarga tu cupón y preséntalo en caja.</small></div>
+    </div>
+
+    <div class="sd-preview"><img id="sd-img" alt="Tu cupón SPIKE DAY 12·12"></div>
+
+    <div class="sd-actions">
+      <button type="button" class="btn btn-primary btn-block" id="sd-dl">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="sd-dl-txt">Descargar mi cupón</span>
+      </button>
+      <button type="button" class="btn btn-secondary btn-block" id="sd-otra">Registrar a otra persona</button>
+      <p class="sd-dl-note" id="sd-dl-note"></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Guardar imagen (iPhone) -->
+<div class="sd-save" id="sd-save" hidden role="dialog" aria-modal="true" aria-label="Guardar cupón">
+  <img id="sd-save-img" alt="Tu cupón">
+  <p>Mantén presionado el cupón y elige <b>«Guardar imagen»</b>.</p>
+  <button type="button" class="btn btn-secondary" id="sd-save-close">Cerrar</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================== CONFIGURACIÓN (edita aquí) ================== */
+  var SPIKE = {
+    // URL de la implementación web de Google Apps Script (termina en /exec).
+    ENDPOINT: "PEGA_AQUI_LA_URL_DEL_APPS_SCRIPT",
+    DIRECCION: "Arcos de Belén #23, piso 9, CDMX",
+    WHATSAPP: "55 3890 0271",
+    STORAGE_KEY: "straven_spikeday_1212_cupon"
+  };
+  /* ================================================================ */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("sd-form"), inNombre = $("sd-nombre"), inTel = $("sd-tel");
+  var errNombre = $("err-nombre"), errTel = $("err-tel");
+  var note = $("sd-note"), btn = $("sd-submit"), btnTxt = $("sd-submit-txt");
+  var NOTE_DEFAULT = note.textContent;
+  var lastCoupon = null;
+
+  /* ---------- Teléfono: solo números, 55 1234 5678, máx. 10 ---------- */
+  var prefijoQuitado = false; // recuerda que se quitó +52 / 044 / 52 mientras el campo no se vacíe
+  function normalizarTel(raw, pegado) {
+    var d = String(raw).replace(/\D/g, "");
+    if (!d) { prefijoQuitado = false; return d; }
+    var conMas = /^\s*\+/.test(raw);
+    if (conMas && d.indexOf("52") === 0) { d = d.slice(2); prefijoQuitado = true; }
+    if (d.length > 3 && /^(044|045)/.test(d)) { d = d.slice(3); prefijoQuitado = true; }
+    if (d.length > 10 && d.indexOf("52") === 0) { d = d.slice(2); prefijoQuitado = true; }
+    if (d.length > 10) d = (pegado || prefijoQuitado) ? d.slice(-10) : d.slice(0, 10);
+    return d;
+  }
+  function formatearTel(d) {
+    var a = d.slice(0, 2), b = d.slice(2, 6), c = d.slice(6, 10);
+    return [a, b, c].filter(Boolean).join(" ");
+  }
+  inTel.addEventListener("input", function (e) {
+    var t = e.inputType || "";
+    var pegado = t === "insertFromPaste" || t === "insertReplacementText" || t === "insertFromDrop" || t === "";
+    var d = normalizarTel(inTel.value, pegado);
+    inTel.value = formatearTel(d);
+    if (errTel.textContent) setErr(inTel, errTel, "");
+  });
+  inNombre.addEventListener("input", function () {
+    if (errNombre.textContent) setErr(inNombre, errNombre, "");
+  });
+
+  /* ---------- Validación ---------- */
+  var RE_NOMBRE = /^[A-Za-zÀ-ÖØ-öø-ÿĀ-žñÑ][A-Za-zÀ-ÖØ-öø-ÿĀ-žñÑ'’.\- ]*$/;
+  function validarNombre(v) {
+    v = v.replace(/\s+/g, " ").trim();
+    if (!v) return "Escribe tu nombre completo.";
+    if (v.split(" ").length < 2) return "Escribe tu nombre y apellido.";
+    if (!RE_NOMBRE.test(v)) return "Usa solo letras en tu nombre.";
+    if (v.replace(/[^A-Za-zÀ-ÖØ-öø-ÿĀ-žñÑ]/g, "").length < 4) return "Escribe tu nombre completo.";
+    return "";
+  }
+  function validarTel(d) {
+    if (!d) return "Escribe tu número de celular.";
+    if (d.length !== 10) return "Tu celular debe tener 10 dígitos.";
+    return "";
+  }
+  function setErr(input, el, msg) {
+    el.textContent = msg;
+    if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+  }
+  function setNote(msg, isError) {
+    note.textContent = msg || NOTE_DEFAULT;
+    note.classList.toggle("is-error", !!msg && !!isError);
+  }
+
+  /* ---------- Envío ---------- */
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (btn.classList.contains("is-loading")) return;
+
+    var nombre = inNombre.value.replace(/\s+/g, " ").trim();
+    var tel = inTel.value.replace(/\D/g, "");
+    var eN = validarNombre(nombre), eT = validarTel(tel);
+    setErr(inNombre, errNombre, eN);
+    setErr(inTel, errTel, eT);
+    setNote("");
+    if (eN) { inNombre.focus(); return; }
+    if (eT) { inTel.focus(); return; }
+
+    if (!/^https:\/\/script\.google\.com\//.test(SPIKE.ENDPOINT)) {
+      setNote("El registro aún no está disponible. Intenta más tarde.", true);
+      return;
+    }
+
+    setLoading(true);
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+
+    fetch(SPIKE.ENDPOINT, {
+      method: "POST",
+      // text/plain evita el preflight CORS que Apps Script no soporta.
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "spikeday_registro",
+        nombre: nombre,
+        telefono: tel,
+        website: $("sd-website").value
+      }),
+      signal: ctrl ? ctrl.signal : undefined,
+      redirect: "follow"
+    })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      clearTimeout(timer);
+      setLoading(false);
+      if (res && res.ok && res.codigo) { mostrarCupon(res, !!res.repetido); return; }
+      var msg = (res && res.error) || "No pudimos registrarte. Intenta de nuevo.";
+      if (res && res.field === "nombre") { setErr(inNombre, errNombre, msg); inNombre.focus(); }
+      else if (res && res.field === "telefono") { setErr(inTel, errTel, msg); inTel.focus(); }
+      else setNote(msg, true);
+    })
+    .catch(function () {
+      clearTimeout(timer);
+      setLoading(false);
+      setNote("No pudimos conectar. Revisa tu internet e intenta de nuevo.", true);
+    });
+  });
+
+  function setLoading(on) {
+    btn.classList.toggle("is-loading", on);
+    btn.disabled = on;
+    btnTxt.textContent = on ? "Generando tu cupón…" : "Obtener mi cupón";
+  }
+
+  /* ---------- Cupón en pantalla ---------- */
+  var imgEl = $("sd-img"), dlBtn = $("sd-dl"), dlTxt = $("sd-dl-txt"), dlNote = $("sd-dl-note");
+  var esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var canvasActual = null, dataUrlActual = "";
+
+  function guardarLocal(c) { try { localStorage.setItem(SPIKE.STORAGE_KEY, JSON.stringify(c)); } catch (e) {} }
+  function leerLocal() {
+    try {
+      var c = JSON.parse(localStorage.getItem(SPIKE.STORAGE_KEY) || "null");
+      return c && c.codigo && c.nombre ? c : null;
+    } catch (e) { return null; }
+  }
+  function borrarLocal() { try { localStorage.removeItem(SPIKE.STORAGE_KEY); } catch (e) {} }
+
+  function mostrarCupon(res, repetido) {
+    lastCoupon = { codigo: String(res.codigo), nombre: String(res.nombre || "") };
+    guardarLocal(lastCoupon);
+    $("sd-ok-title").textContent = repetido ? "¡Ya tenías tu cupón!" : "¡Listo, ya estás registrado!";
+    $("sd-ok-sub").textContent = repetido ? "Un cupón por celular: aquí está el tuyo." : "Descarga tu cupón y preséntalo en caja.";
+    dlNote.textContent = esIOS ? "En iPhone: mantén presionado el cupón para guardarlo." : "";
+    $("view-form").hidden = true;
+    $("view-coupon").hidden = false;
+    dlBtn.disabled = true;
+    dibujarCupon(lastCoupon).then(function (cv) {
+      canvasActual = cv;
+      dataUrlActual = cv.toDataURL("image/png");
+      imgEl.src = dataUrlActual;
+      dlBtn.disabled = false;
+    }).catch(function () {
+      dlNote.textContent = "No pudimos generar la imagen. Toma una captura de pantalla de tu código: " + lastCoupon.codigo;
+    });
+  }
+
+  /* ---------- Registrar a otra persona (tableta en tienda) ---------- */
+  $("sd-otra").addEventListener("click", function () {
+    borrarLocal();
+    lastCoupon = null; canvasActual = null; dataUrlActual = ""; imgEl.removeAttribute("src");
+    form.reset();
+    setErr(inNombre, errNombre, ""); setErr(inTel, errTel, ""); setNote("");
+    prefijoQuitado = false;
+    $("view-coupon").hidden = true;
+    $("view-form").hidden = false;
+    inNombre.focus({ preventScroll: true });
+  });
+
+  /* ---------- Cupón descargable (PNG 1080x1350) ---------- */
+  function cargarImg(src) {
+    return new Promise(function (ok) {
+      var im = new Image();
+      im.onload = function () { ok(im); };
+      im.onerror = function () { ok(null); };
+      im.src = src;
+    });
+  }
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function burst(ctx, cx, cy, ro, ri, n) {
+    ctx.beginPath();
+    for (var i = 0; i < n * 2; i++) {
+      var r = i % 2 === 0 ? ro : ri, a = Math.PI * i / n - Math.PI / 2;
+      var x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function lineas(ctx, texto, maxW) {
+    var pal = texto.split(" "), out = [], cur = "";
+    pal.forEach(function (p) {
+      var t = cur ? cur + " " + p : p;
+      if (ctx.measureText(t).width <= maxW || !cur) cur = t; else { out.push(cur); cur = p; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function esperarFuentes() {
+    // Espera a que el navegador termine de cargar/resolver las tipografías antes de dibujar.
+    var tareas = [];
+    if (document.fonts) {
+      tareas.push(document.fonts.ready);
+      if (document.fonts.load) {
+        tareas.push(document.fonts.load("800 40px " + FUENTE));
+        tareas.push(document.fonts.load("600 30px " + FUENTE));
+      }
+    }
+    return Promise.all(tareas).catch(function () {});
+  }
+  var FUENTE = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+  function dibujarCupon(c) {
+    return Promise.all([esperarFuentes(), cargarImg("img/logo.webp")]).then(function (r) {
+      var logo = r[1];
+      var W = 1080, H = 1350, F = FUENTE;
+      var mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d");
+      function sp(v) { if (ctx.letterSpacing !== undefined) ctx.letterSpacing = v; }
+
+      ctx.fillStyle = "#0a0a0a"; ctx.fillRect(0, 0, W, H);
+      var g = ctx.createRadialGradient(100, 60, 0, 100, 60, 760);
+      g.addColorStop(0, "rgba(166,255,26,.22)"); g.addColorStop(1, "rgba(166,255,26,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+      // Tarjeta
+      var x = 70, y = 70, w = W - 140, h = H - 140, L = x + 60, TW = w - 120;
+      rr(ctx, x, y, w, h, 48);
+      var cg = ctx.createLinearGradient(x, y, x + w * .5, y + h * .6);
+      cg.addColorStop(0, "#1b2a08"); cg.addColorStop(.5, "#151515");
+      ctx.fillStyle = cg; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = "#3a4a16"; ctx.stroke();
+      ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+
+      // Logo + kicker
+      if (logo) { var lw = 250, lh = lw * logo.height / logo.width; ctx.drawImage(logo, L, y + 55, lw, lh); }
+      ctx.fillStyle = "#a6ff1a"; ctx.font = "800 26px " + F; ctx.textAlign = "right"; sp("4px");
+      ctx.fillText("CUPÓN PERSONAL", x + w - 60, y + 105);
+      sp("0px"); ctx.textAlign = "left";
+
+      // SPIKE DAY 12·12
+      ctx.fillStyle = "#f6f6f6"; ctx.font = "800 118px " + F; sp("-3px");
+      ctx.fillText("SPIKE DAY", L, y + 262);
+      ctx.fillStyle = "#a6ff1a"; ctx.font = "800 168px " + F; sp("-5px");
+      ctx.fillText("12·12", L - 4, y + 420);
+      sp("0px");
+
+      // Estrella
+      ctx.save();
+      ctx.translate(x + w - 165, y + 345); ctx.rotate(-9 * Math.PI / 180);
+      ctx.shadowColor = "rgba(166,255,26,.5)"; ctx.shadowBlur = 40;
+      burst(ctx, 0, 0, 108, 89, 14); ctx.fillStyle = "#a6ff1a"; ctx.fill();
+      ctx.shadowBlur = 0; ctx.fillStyle = "#0a0a0a"; ctx.textAlign = "center";
+      ctx.font = "800 20px " + F; ctx.fillText("DESC.", 0, -30);
+      ctx.font = "800 46px " + F; sp("-2px"); ctx.fillText("5%+3%", 0, 20);
+      sp("0px"); ctx.font = "800 17px " + F; ctx.fillText("EFECTIVO", 0, 50);
+      ctx.restore(); ctx.textAlign = "left";
+
+      // Promoción
+      ctx.fillStyle = "#f6f6f6"; ctx.font = "800 62px " + F; sp("-1px");
+      ctx.fillText("5% DE DESCUENTO", L, y + 505); sp("0px");
+      ctx.fillStyle = "#a6ff1a"; ctx.font = "800 31px " + F;
+      ctx.fillText("+ 3% ADICIONAL PAGANDO EN EFECTIVO", L, y + 553);
+      ctx.fillStyle = "#a6a6a6"; ctx.font = "600 31px " + F;
+      ctx.fillText("En paquetes o docenas", L, y + 597);
+
+      // Nombre
+      ctx.fillStyle = "#707070"; ctx.font = "800 23px " + F; sp("4px");
+      ctx.fillText("A NOMBRE DE", L, y + 662); sp("0px");
+      var nombre = c.nombre.toUpperCase(), fs, ls;
+      for (fs = 76; fs >= 28; fs -= 4) {
+        ctx.font = "800 " + fs + "px " + F; ls = lineas(ctx, nombre, TW);
+        if (ls.length === 1 || (ls.length === 2 && fs <= 56)) break;
+      }
+      ls = ls.slice(0, 2);
+      ctx.fillStyle = "#f6f6f6";
+      ls.forEach(function (t, i) { ctx.fillText(t, L, y + 662 + 14 + fs + i * (fs + 8)); });
+
+      // Código (posición fija: cabe nombre de 1 o 2 líneas)
+      ctx.fillStyle = "#707070"; ctx.font = "800 23px " + F; sp("4px");
+      ctx.fillText("TU CÓDIGO", L, y + 840); sp("0px");
+      var cf = 124;
+      do { ctx.font = "800 " + cf + "px " + mono; cf -= 4; } while (ctx.measureText(c.codigo).width > TW && cf > 60);
+      ctx.fillStyle = "#a6ff1a"; ctx.fillText(c.codigo, L - 2, y + 840 + 90);
+
+      // Línea punteada + muescas
+      var ty = y + 972;
+      ctx.setLineDash([16, 12]); ctx.lineWidth = 3; ctx.strokeStyle = "#272727";
+      ctx.beginPath(); ctx.moveTo(x + 40, ty); ctx.lineTo(x + w - 40, ty); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#0a0a0a"; ctx.strokeStyle = "#3a4a16"; ctx.lineWidth = 3;
+      [x, x + w].forEach(function (cx) { ctx.beginPath(); ctx.arc(cx, ty, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+      ctx.fillStyle = "#0a0a0a";
+      ctx.fillRect(x - 40, ty - 28, 38, 56); ctx.fillRect(x + w + 2, ty - 28, 38, 56);
+
+      // Pie: vigencia, tienda, WhatsApp y letras pequeñas
+      ctx.fillStyle = "#f6f6f6"; ctx.font = "800 26px " + F;
+      ctx.fillText("VÁLIDO SOLO EL SÁBADO 12 DE DICIEMBRE EN TIENDA FÍSICA", L, ty + 52);
+      ctx.fillStyle = "#a6a6a6"; ctx.font = "600 27px " + F;
+      ctx.fillText(SPIKE.DIRECCION, L, ty + 94);
+      ctx.fillStyle = "#a6ff1a"; ctx.font = "800 27px " + F;
+      ctx.fillText("WhatsApp STRAVEN: " + SPIKE.WHATSAPP, L, ty + 132);
+      ctx.fillStyle = "#707070"; ctx.font = "500 21px " + F;
+      ctx.fillText("No aplica sobre promociones o liquidaciones ya activas.", L, ty + 178);
+      ctx.fillText("Un cupón por persona. Presenta este cupón en caja.", L, ty + 205);
+      return cv;
+    });
+  }
+
+  /* ---------- Descargar ---------- */
+  function abrirGuardarImagen() {
+    $("sd-save-img").src = dataUrlActual;
+    $("sd-save").hidden = false;
+  }
+  $("sd-save-close").addEventListener("click", function () { $("sd-save").hidden = true; });
+
+  dlBtn.addEventListener("click", function () {
+    if (!lastCoupon || !canvasActual) return;
+    dlBtn.disabled = true; dlTxt.textContent = "Preparando…";
+    var nombreArchivo = "cupon-spike-day-" + lastCoupon.codigo + ".png";
+    var listo = function () { dlBtn.disabled = false; dlTxt.textContent = "Descargar mi cupón"; };
+
+    new Promise(function (ok, fail) {
+      try { canvasActual.toBlob(function (blob) { blob ? ok(blob) : fail(new Error("blob")); }, "image/png"); }
+      catch (e) { fail(e); }
+    }).then(function (blob) {
+      var file = null;
+      try { file = new File([blob], nombreArchivo, { type: "image/png" }); } catch (e) {}
+      if (esIOS) {
+        // iPhone: la descarga directa falla seguido. Primero la hoja de compartir; si no, "Guardar imagen".
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          return navigator.share({ files: [file], title: "Cupón SPIKE DAY 12·12" }).catch(function (e) {
+            if (e && e.name === "AbortError") return;
+            abrirGuardarImagen();
+          });
+        }
+        abrirGuardarImagen();
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = nombreArchivo; a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      dlNote.textContent = "¡Descargado! Si no lo ves, revisa tus descargas.";
+    }).catch(function () {
+      if (dataUrlActual) abrirGuardarImagen();
+      else dlNote.textContent = "No pudimos generar la imagen. Toma una captura de pantalla.";
+    }).then(listo, listo);
+  });
+
+  /* ---------- Si regresa, vuelve a ver su último cupón ---------- */
+  var previo = leerLocal();
+  if (previo) mostrarCupon(previo, true);
+})();
+</script>
+</body>
+</html>
