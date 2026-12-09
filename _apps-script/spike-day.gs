@@ -11,8 +11,8 @@
  */
 
 var CONFIG = {
-  // Déjalo vacío si el script se creó desde la hoja (Extensiones > Apps Script).
-  // Si el script es independiente, pega aquí el ID de la hoja de Google
+  // Déjalo vacío: si el script no está ligado a una hoja, crea la suya sola.
+  // Si quieres usar una hoja que ya existe, pega aquí su ID
   // (la parte larga de la URL entre /d/ y /edit).
   SPREADSHEET_ID: '',
 
@@ -171,10 +171,21 @@ function sufijoAleatorio_() {
 
 /* ============================ HOJA ============================ */
 
+function obtenerLibro_() {
+  if (CONFIG.SPREADSHEET_ID) return SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
+  var activo = SpreadsheetApp.getActiveSpreadsheet();   // si el script está ligado a una hoja
+  if (activo) return activo;
+  // Script independiente: crea (una sola vez) su propia hoja de Google y recuerda su ID.
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('SPREADSHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  var nuevo = SpreadsheetApp.create('STRAVEN Spike Day 12·12 (registros)');
+  props.setProperty('SPREADSHEET_ID', nuevo.getId());
+  return nuevo;
+}
+
 function obtenerHoja_() {
-  var libro = CONFIG.SPREADSHEET_ID
-    ? SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID)
-    : SpreadsheetApp.getActiveSpreadsheet();
+  var libro = obtenerLibro_();
   var hoja = libro.getSheetByName(CONFIG.HOJA_SPIKEDAY);
   if (!hoja) {
     hoja = libro.insertSheet(CONFIG.HOJA_SPIKEDAY);
@@ -207,6 +218,7 @@ function json_(obj) {
 function configurarHoja() {
   var hoja = obtenerHoja_();
   Logger.log('Hoja lista: ' + hoja.getName());
+  Logger.log('Abrir hoja: ' + hoja.getParent().getUrl());
 }
 
 /** Prueba rápida desde el editor. Borra la fila de prueba después. */
