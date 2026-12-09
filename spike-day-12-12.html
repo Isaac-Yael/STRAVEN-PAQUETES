@@ -6,274 +6,194 @@
 <title>SPIKE DAY 12·12 — Registro | STRAVEN</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="googlebot" content="noindex, nofollow">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" type="image/webp" href="img/logo_ch.webp">
-<link rel="stylesheet" href="css/styles.css">
+<meta name="theme-color" content="#161616">
+<link rel="icon" type="image/png" href="img/favicon-straven.png">
+<link rel="preload" href="fonts/SharpGrotesk-Bold15.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SharpGrotesk-Book20.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* =========================================================
-   SPIKE DAY 12·12 — página independiente (sin scroll)
-   Usa las variables, botones y tarjetas de css/styles.css
+   SPIKE DAY 12·12 — página independiente, sin scroll.
+   Design system de Straven: negro #161616 / crema #fff3e3,
+   turquesa = acción, naranja = marca, Sharp Grotesk,
+   esquina firma de 64 px, doble borde, pleca turquesa.
    ========================================================= */
-html, body{ height:100%; overflow:hidden; }
-body{ min-height:0; height:100vh; height:100dvh; display:flex; flex-direction:column; }
-@supports (height:100dvh){ body{ height:100dvh; } }
+@font-face{font-family:SGB15;src:url(fonts/SharpGrotesk-Bold15.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SGS20;src:url(fonts/SharpGrotesk-SemiBold20.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SGK20;src:url(fonts/SharpGrotesk-Book20.woff2) format("woff2");font-display:swap}
+@font-face{font-family:SGSI20;src:url(fonts/SharpGrotesk-SemiBoldItalic20.woff2) format("woff2");font-display:swap}
 
-.sd-top{
-  flex:none; display:flex; align-items:center; justify-content:space-between;
-  padding: max(env(safe-area-inset-top), 10px) 20px 0;
-  height: clamp(44px, 8dvh, 60px);
-  position:relative; z-index:2;
+:root{
+  color-scheme:dark;
+  --k:#161616; --k2:#1f1e1d; --c:#fff3e3; --o:#e17e50;
+  --t:#24939e; --t2:#1d7a83; --tc:#6cc7cf; --in:#1c1b1a; --err:#ff8b7d;
 }
-.sd-top img{ height: clamp(22px, 4.2dvh, 30px); width:auto; }
-.sd-top .header-tag{ display:block; }
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  height:100vh; height:100dvh; display:flex; flex-direction:column;
+  background:var(--k); color:var(--c);
+  font:17px/1.4 SGK20,system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
 
-.sd-main{
-  flex:1; min-height:0; position:relative; z-index:1;
-  display:flex; flex-direction:column; justify-content:center;
-  width:100%; max-width:460px; margin:0 auto;
-  padding: 0 20px max(env(safe-area-inset-bottom), 12px);
-  gap: clamp(8px, 2dvh, 18px);
-  overflow-y:auto; scrollbar-width:none;
-  padding-top:0;
-}
-.sd-main::-webkit-scrollbar{ display:none; }
-.sd-main > *{ flex:none; }
+/* Logo arriba a la izquierda, solo, sin menú */
+.nav{flex:none;height:clamp(44px,8dvh,64px);display:flex;align-items:center;padding:max(env(safe-area-inset-top),0px) 24px 0}
+.nav img{width:clamp(98px,30vw,118px);height:auto}
 
-/* ---------- Encabezado ---------- */
-.sd-hero{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.sd-pill{
-  display:inline-flex; align-items:center; gap:6px;
-  font-size: clamp(10px, 1.7dvh, 11.5px); font-weight:800; letter-spacing:.08em; text-transform:uppercase;
-  color: var(--green); background: var(--green-glow);
-  border:1px solid rgba(166,255,26,.35); border-radius: var(--radius-pill);
-  padding: 5px 10px;
+.main{
+  flex:1;min-height:0;width:min(460px,100% - 48px);margin:0 auto;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:clamp(8px,1.7dvh,16px); padding:0 0 max(env(safe-area-inset-bottom),12px);
+  overflow-y:auto;scrollbar-width:none;
 }
-.sd-pill svg{ width:13px; height:13px; flex:none; }
-.sd-title{
-  margin-top: clamp(6px, 1.4dvh, 12px);
-  font-size: min(clamp(30px, 6.6dvh, 48px), 10.8vw); font-weight:800; line-height:.95; white-space:nowrap;
-  letter-spacing:-.02em; text-transform:uppercase;
-}
-.sd-title span{ display:block; color: var(--green); }
-.sd-sub{
-  margin-top: clamp(6px, 1.4dvh, 12px);
-  font-size: clamp(13.5px, 2.2dvh, 15.5px); color: var(--text-dim); line-height:1.35;
-  max-width: 30ch;
-}
-.sd-sub b{ color: var(--text); font-weight:700; }
+.main::-webkit-scrollbar{display:none}
+.main>*{flex:none}
+.view[hidden]{display:none}
+.view{display:flex;flex-direction:column;gap:clamp(8px,1.7dvh,16px);animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.sd-burst{
-  --b: clamp(66px, 11.5dvh, 100px);
-  position:relative; flex:none;
-  width: var(--b); aspect-ratio:1;
-  transform: rotate(-9deg);
-  filter: drop-shadow(0 0 18px rgba(166,255,26,.35));
-}
-.sd-burst svg{ position:absolute; inset:0; width:100%; height:100%; }
-.sd-burst-txt{
-  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  color:#0a0a0a; font-weight:800; line-height:.9; letter-spacing:-.03em; text-align:center;
-}
-.sd-burst-txt small{ font-size: calc(var(--b) * .1); letter-spacing:.1em; text-transform:uppercase; margin-bottom:2px; font-weight:800; }
-.sd-burst-txt strong{ font-size: calc(var(--b) * .225); }
+/* Encabezado: antetítulo naranja → titular → pleca turquesa */
+.pre{margin:0;color:var(--o);font-size:clamp(14px,2.3dvh,17px)}
+.h{font-family:SGB15,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em}
+.h span{display:block}
+.h .s{font-size:clamp(28px,5.8dvh,46px)}
+.h .b{font-size:clamp(46px,10.4dvh,80px)}
+.tag{align-self:flex-start;display:inline-block;background:var(--t);color:var(--c);font-family:SGSI20,SGK20,sans-serif;font-size:clamp(14.5px,2.4dvh,17px);padding:5px 12px 4px;margin-top:clamp(6px,1.2dvh,10px)}
+.lead{margin:0;font-size:clamp(14.5px,2.3dvh,17px);line-height:1.3}
+.lead b{font-family:SGS20,system-ui,sans-serif;font-weight:400}
+.lead em{font-style:normal;color:var(--o)}
 
-/* ---------- Tarjeta / formulario ---------- */
-.sd-card{
-  background: var(--bg-elev);
-  border:1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  padding: clamp(12px, 2.4dvh, 20px) 16px clamp(10px, 2dvh, 16px);
+/* Formulario: tarjeta con contorno crema y esquina firma */
+.fcard{border:1.5px solid var(--c);border-radius:18px 18px 18px 64px;background:var(--k);padding:clamp(14px,2.4dvh,22px) 20px clamp(14px,2.4dvh,20px) 22px}
+.field{display:block}
+.field label,.field .lb{display:block;font-size:clamp(14.5px,2.2dvh,17px);margin:0 0 5px 4px}
+.field input{
+  width:100%;height:clamp(44px,6.4dvh,54px);background:var(--in);border:1.5px solid var(--o);border-radius:10px;
+  color:var(--c);font:16px SGK20,system-ui,sans-serif;padding:0 16px;transition:border-color .2s,box-shadow .2s;
+  -webkit-appearance:none;appearance:none;
 }
-.sd-field{ display:block; }
-.sd-field + .sd-field{ margin-top: clamp(2px, .6dvh, 6px); }
-.sd-label{
-  display:block; margin-bottom:5px;
-  font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color: var(--text-faint);
-}
-.sd-input{
-  width:100%; height: clamp(44px, 6.6dvh, 52px);
-  background: var(--bg-soft); color: var(--text);
-  border:1px solid var(--border); border-radius: var(--radius-md);
-  padding: 0 14px; font: inherit; font-size:16px; /* 16px evita el zoom de iOS */
-  outline:none; transition: border-color .15s, box-shadow .15s;
-  -webkit-appearance:none; appearance:none;
-}
-.sd-input::placeholder{ color: var(--text-faint); }
-.sd-input:focus{ border-color: var(--green); box-shadow: 0 0 0 3px var(--green-glow); }
-.sd-input[aria-invalid="true"]{ border-color:#ff5d5d; box-shadow: 0 0 0 3px rgba(255,93,93,.14); }
-.sd-err{
-  display:block; min-height:15px; margin-top:3px;
-  font-size:12px; font-weight:600; color:#ff7b7b; line-height:1.2;
-}
-.sd-trap{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+.field input::placeholder{color:#9d968d}
+.field input:focus{outline:none;border-color:var(--t);box-shadow:0 0 0 4px rgba(36,147,158,.28)}
+.field input[aria-invalid=true]{border-color:#ff6b5a}
+.err{display:block;min-height:17px;color:var(--err);font-size:14px;line-height:1.2;margin:4px 0 0 4px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 
-.sd-submit{
-  width:100%; margin-top: clamp(2px, .8dvh, 6px);
-  padding: clamp(13px, 2.2dvh, 17px) 26px; font-size:16px;
+/* Botón: turquesa, crema SemiBold 20, radio 10 */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  min-height:clamp(48px,7dvh,56px);padding:10px 22px;background:var(--t);color:var(--c);border:0;border-radius:10px;
+  font:clamp(17px,2.6dvh,19px) SGS20,system-ui,sans-serif;transition:background .2s,transform .15s;
 }
-.sd-note{
-  margin-top: clamp(7px, 1.4dvh, 11px);
-  font-size:11.5px; line-height:1.3; color: var(--text-faint); text-align:center;
-  min-height:2.6em;
-}
-.sd-note.is-error{ color:#ff7b7b; font-weight:600; }
-.sd-note a{ text-decoration:underline; }
+.btn:hover{background:var(--t2);transform:translateY(-1px)}
+.btn[disabled]{opacity:.7;pointer-events:none}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.next{background:var(--in);border:1.5px solid var(--t);font-family:SGK20,system-ui,sans-serif;min-height:clamp(44px,6.2dvh,52px)}
+.btn.next:hover{background:var(--k2)}
+.submit{margin-top:clamp(0px,.6dvh,6px)}
+.note{margin:clamp(6px,1.2dvh,10px) 0 0;font-size:14px;line-height:1.3;text-align:center;opacity:.78}
+.note.is-error{color:var(--err);opacity:1}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,243,227,.3);border-top-color:var(--c);animation:sp .7s linear infinite;display:none}
+.is-loading .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
 
-.sd-spinner{
-  width:16px; height:16px; border-radius:50%;
-  border:2.5px solid rgba(10,10,10,.25); border-top-color:#0a0a0a;
-  animation: sd-spin .7s linear infinite; display:none;
-}
-.is-loading .sd-spinner{ display:inline-block; }
-@keyframes sd-spin{ to{ transform:rotate(360deg); } }
+/* Cupón (pantalla 2) */
+.ok{display:flex;align-items:center;gap:12px}
+.ok i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--t);display:grid;place-items:center}
+.ok i svg{width:16px;height:16px;color:var(--c)}
+.ok .t{font:clamp(18px,2.8dvh,21px)/1.15 SGS20,system-ui,sans-serif}
+.ok .u{display:block;font-size:14px;opacity:.8;margin-top:2px}
+.preview{flex:1 1 auto;min-height:120px;display:flex;justify-content:center;align-items:center;height:calc(100dvh - 300px);max-height:62dvh}
+.preview img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:12px;-webkit-touch-callout:default}
+.actions{display:flex;flex-direction:column;gap:8px}
+.dlnote{margin:0;font-size:14px;line-height:1.3;text-align:center;opacity:.75;min-height:1.3em}
 
-/* ---------- Cupón (pantalla 2) ---------- */
-.sd-view[hidden]{ display:none; }
-.sd-view{ display:flex; flex-direction:column; gap: clamp(8px, 1.8dvh, 14px); animation: sd-in .35s ease both; }
-@keyframes sd-in{ from{ opacity:0; transform: translateY(10px); } to{ opacity:1; transform:none; } }
-@media (prefers-reduced-motion: reduce){ .sd-view{ animation:none; } .sd-spinner{ animation-duration:1.6s; } }
+/* "Guardar imagen" (iPhone) */
+.save{position:fixed;inset:0;z-index:100;background:rgba(22,22,22,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(env(safe-area-inset-top),16px) 24px max(env(safe-area-inset-bottom),16px)}
+.save[hidden]{display:none}
+.save img{max-width:100%;max-height:64dvh;width:auto;height:auto;border-radius:12px}
+.save p{margin:0;text-align:center;font:18px/1.3 SGS20,system-ui,sans-serif;max-width:28ch}
+.save p b{color:var(--o);font-weight:400}
+.save .btn{width:auto;min-width:160px}
 
-.sd-ok{ display:flex; align-items:center; gap:8px; font-weight:800; font-size: clamp(15px, 2.6dvh, 18px); }
-.sd-ok i{
-  flex:none; width:24px; height:24px; border-radius:50%; background: var(--green); color:#0a0a0a;
-  display:grid; place-items:center;
-}
-.sd-ok i svg{ width:14px; height:14px; }
-.sd-ok small{ display:block; font-weight:600; font-size:12.5px; color: var(--text-dim); margin-top:1px; }
-
-/* Vista previa: la altura disponible se reparte y la imagen se ajusta sin scroll */
-.sd-preview{
-  flex:1 1 auto; min-height:120px; display:flex; justify-content:center; align-items:center;
-  height: calc(100dvh - 300px); max-height: 62dvh;
-}
-.sd-preview img{
-  height:100%; width:auto; max-width:100%; object-fit:contain;
-  border-radius: 14px; border:1px solid #3a4a16;
-  box-shadow: var(--shadow-card), 0 0 40px -12px var(--green-glow);
-  -webkit-touch-callout: default; -webkit-user-select:none; user-select:none;
-}
-.sd-actions{ display:flex; flex-direction:column; gap:8px; }
-.sd-actions .btn{ padding: clamp(13px, 2.2dvh, 17px) 22px; font-size:16px; }
-.sd-actions .btn-secondary{ padding-top:11px; padding-bottom:11px; font-size:14px; }
-.sd-dl-note{ font-size:11.5px; color: var(--text-faint); text-align:center; line-height:1.3; min-height:1.3em; }
-
-/* Promo (pantalla 1) */
-.sd-promo{
-  font-size: clamp(13.5px, 2.2dvh, 15.5px); color: var(--text-dim); line-height:1.3;
-}
-.sd-promo b{ color: var(--text); font-weight:800; }
-.sd-promo em{ font-style:normal; color: var(--green); font-weight:800; }
-.sd-rules{
-  font-size:11px; line-height:1.3; color: var(--text-faint); text-align:center;
-}
-
-/* Overlay "Guardar imagen" (iPhone) */
-.sd-save{
-  position:fixed; inset:0; z-index:100; background: rgba(10,10,10,.96);
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
-  padding: max(env(safe-area-inset-top),16px) 20px max(env(safe-area-inset-bottom),16px);
-}
-.sd-save[hidden]{ display:none; }
-.sd-save img{ max-width:100%; max-height:66dvh; width:auto; height:auto; border-radius:14px; border:1px solid #3a4a16; }
-.sd-save p{ text-align:center; font-weight:700; font-size:15px; line-height:1.35; max-width:30ch; }
-.sd-save p b{ color: var(--green); }
-
-/* Pantallas bajitas (iPhone SE con barras del navegador, teclado abierto) */
-@media (max-height: 600px){
-  .sd-pill{ display:none; }
-  .sd-note{ min-height:0; }
-  .sd-err{ min-height:14px; margin-top:2px; }
-}
-@media (max-height: 520px){
-  .sd-hero .sd-burst{ --b:58px; }
-  .sd-rules{ display:none; }
-}
+/* Pantallas bajitas (iPhone SE con barras, teclado abierto) */
+@media (max-height:600px){.pre{display:none}}
+@media (max-height:520px){.lead .x{display:none}.tag{display:none}}
 </style>
 </head>
 <body>
 
-<div class="bg-glow" aria-hidden="true"></div>
-
-<header class="sd-top">
-  <img src="img/logo.webp" alt="STRAVEN">
-  <span class="header-tag">Tienda física</span>
+<header class="nav">
+  <img src="img/straven-logo-crema.png" alt="Straven" width="118" height="36">
 </header>
 
-<main class="sd-main">
+<main class="main">
 
   <!-- ============ PANTALLA 1: REGISTRO ============ -->
-  <section id="view-form" class="sd-view" aria-labelledby="sd-h1">
-    <div class="sd-hero">
-      <div>
-        <span class="sd-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
-          Solo en tienda · 12 dic
-        </span>
-        <h1 class="sd-title" id="sd-h1">Spike Day <span>12·12</span></h1>
-      </div>
-      <div class="sd-burst" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><polygon fill="#a6ff1a" points="50.0,0.0 59.1,10.0 71.7,5.0 75.6,17.9 89.1,18.8 86.9,32.2 98.7,38.9 91.0,50.0 98.7,61.1 86.9,67.8 89.1,81.2 75.6,82.1 71.7,95.0 59.1,90.0 50.0,100.0 40.9,90.0 28.3,95.0 24.4,82.1 10.9,81.2 13.1,67.8 1.3,61.1 9.0,50.0 1.3,38.9 13.1,32.2 10.9,18.8 24.4,17.9 28.3,5.0 40.9,10.0"/></svg>
-        <div class="sd-burst-txt"><small>Desc.</small><strong>5%+3%</strong></div>
-      </div>
+  <section id="view-form" class="view" aria-labelledby="sd-h1">
+    <div>
+      <p class="pre">Registro · tienda física</p>
+      <h1 class="h" id="sd-h1"><span class="s">Spike Day</span><span class="b">12·12</span></h1>
+      <span class="tag">Sábado 12 de diciembre</span>
     </div>
 
-    <p class="sd-promo"><b>5% de descuento</b> <em>+ 3% adicional</em> pagando en efectivo, en paquetes o docenas.</p>
+    <p class="lead"><b>5% de descuento</b> <em>+ 3% adicional</em> pagando en efectivo, en paquetes o docenas. <span class="x">No aplica sobre promociones ni liquidaciones ya activas.</span></p>
 
-    <form id="sd-form" class="sd-card" novalidate autocomplete="on">
-      <label class="sd-field" for="sd-nombre">
-        <span class="sd-label">Nombre completo</span>
-        <input class="sd-input" id="sd-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words"
-               enterkeyhint="next" maxlength="80" placeholder="Nombre y apellido" aria-describedby="err-nombre" required>
-        <span class="sd-err" id="err-nombre" role="alert"></span>
+    <form id="sd-form" class="fcard" novalidate autocomplete="on">
+      <label class="field" for="sd-nombre">
+        <span class="lb">Nombre completo</span>
+        <input id="sd-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next"
+               maxlength="80" placeholder="Nombre y apellido" aria-describedby="err-nombre" required>
+        <span class="err" id="err-nombre" role="alert"></span>
       </label>
 
-      <label class="sd-field" for="sd-tel">
-        <span class="sd-label">Número de celular</span>
-        <input class="sd-input" id="sd-tel" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national"
-               enterkeyhint="done" placeholder="55 1234 5678" aria-describedby="err-tel" required>
-        <span class="sd-err" id="err-tel" role="alert"></span>
+      <label class="field" for="sd-tel">
+        <span class="lb">Número de celular</span>
+        <input id="sd-tel" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="done"
+               placeholder="55 1234 5678" aria-describedby="err-tel" required>
+        <span class="err" id="err-tel" role="alert"></span>
       </label>
 
       <!-- Campo trampa anti-bots (las personas no lo ven) -->
-      <input class="sd-trap" type="text" name="website" id="sd-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="trap" type="text" name="website" id="sd-website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-      <button type="submit" class="btn btn-primary sd-submit" id="sd-submit">
-        <span class="sd-spinner" aria-hidden="true"></span>
+      <button type="submit" class="btn submit" id="sd-submit">
+        <span class="spin" aria-hidden="true"></span>
         <span id="sd-submit-txt">Obtener mi cupón</span>
       </button>
-      <p class="sd-note" id="sd-note">Usamos tus datos solo para tu cupón del Spike Day y para contactarte.</p>
+      <p class="note" id="sd-note">Usamos tus datos solo para tu cupón del Spike Day y para contactarte.</p>
     </form>
-    <p class="sd-rules">Válido solo el sábado 12 de diciembre en tienda física. No aplica sobre promociones ni liquidaciones ya activas.</p>
   </section>
 
   <!-- ============ PANTALLA 2: CUPÓN ============ -->
-  <section id="view-coupon" class="sd-view" hidden aria-live="polite">
-    <div class="sd-ok">
+  <section id="view-coupon" class="view" hidden aria-live="polite">
+    <div class="ok">
       <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>
-      <div><span id="sd-ok-title">¡Listo, ya estás registrado!</span>
-        <small id="sd-ok-sub">Descarga tu cupón y preséntalo en caja.</small></div>
+      <div><span class="t" id="sd-ok-title">¡Listo, ya estás registrado!</span>
+        <span class="u" id="sd-ok-sub">Descarga tu cupón y preséntalo en caja.</span></div>
     </div>
 
-    <div class="sd-preview"><img id="sd-img" alt="Tu cupón SPIKE DAY 12·12"></div>
+    <div class="preview"><img id="sd-img" alt="Tu cupón SPIKE DAY 12·12"></div>
 
-    <div class="sd-actions">
-      <button type="button" class="btn btn-primary btn-block" id="sd-dl">
-        <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="actions">
+      <button type="button" class="btn" id="sd-dl">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span id="sd-dl-txt">Descargar mi cupón</span>
       </button>
-      <button type="button" class="btn btn-secondary btn-block" id="sd-otra">Registrar a otra persona</button>
-      <p class="sd-dl-note" id="sd-dl-note"></p>
+      <button type="button" class="btn next" id="sd-otra">Registrar a otra persona</button>
+      <p class="dlnote" id="sd-dl-note"></p>
     </div>
   </section>
 
 </main>
 
 <!-- Guardar imagen (iPhone) -->
-<div class="sd-save" id="sd-save" hidden role="dialog" aria-modal="true" aria-label="Guardar cupón">
+<div class="save" id="sd-save" hidden role="dialog" aria-modal="true" aria-label="Guardar cupón">
   <img id="sd-save-img" alt="Tu cupón">
   <p>Mantén presionado el cupón y elige <b>«Guardar imagen»</b>.</p>
-  <button type="button" class="btn btn-secondary" id="sd-save-close">Cerrar</button>
+  <button type="button" class="btn next" id="sd-save-close">Cerrar</button>
 </div>
 
 <script>
@@ -471,15 +391,6 @@ body{ min-height:0; height:100vh; height:100dvh; display:flex; flex-direction:co
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
-  function burst(ctx, cx, cy, ro, ri, n) {
-    ctx.beginPath();
-    for (var i = 0; i < n * 2; i++) {
-      var r = i % 2 === 0 ? ro : ri, a = Math.PI * i / n - Math.PI / 2;
-      var x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-  }
   function lineas(ctx, texto, maxW) {
     var pal = texto.split(" "), out = [], cur = "";
     pal.forEach(function (p) {
@@ -489,113 +400,108 @@ body{ min-height:0; height:100vh; height:100dvh; display:flex; flex-direction:co
     if (cur) out.push(cur);
     return out;
   }
+  var FB = "SGB15, Impact, sans-serif";                 // Sharp Grotesk Bold 15 (titulares)
+  var FS = "SGS20, system-ui, sans-serif";               // SemiBold 20 (subtítulos, botones)
+  var FK = "SGK20, system-ui, sans-serif";               // Book 20 (texto)
+  var FI = "SGSI20, SGK20, system-ui, sans-serif";       // SemiBold Italic 20 (plecas)
+
   function esperarFuentes() {
-    // Espera a que el navegador termine de cargar/resolver las tipografías antes de dibujar.
-    var tareas = [];
-    if (document.fonts) {
-      tareas.push(document.fonts.ready);
-      if (document.fonts.load) {
-        tareas.push(document.fonts.load("800 40px " + FUENTE));
-        tareas.push(document.fonts.load("600 30px " + FUENTE));
-      }
-    }
+    // Espera a que carguen las 4 tipografías de Straven antes de dibujar el cupón.
+    var tareas = ["SGB15", "SGS20", "SGK20", "SGSI20"].map(function (f) {
+      return document.fonts && document.fonts.load ? document.fonts.load("40px " + f) : Promise.resolve();
+    });
+    if (document.fonts && document.fonts.ready) tareas.push(document.fonts.ready);
     return Promise.all(tareas).catch(function () {});
   }
-  var FUENTE = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+  // Rectángulo con esquinas distintas: [sup-izq, sup-der, inf-der, inf-izq]
+  function rr4(ctx, x, y, w, h, r) {
+    var tl = r[0], tr = r[1], br = r[2], bl = r[3];
+    ctx.beginPath();
+    ctx.moveTo(x + tl, y);
+    ctx.lineTo(x + w - tr, y); ctx.arcTo(x + w, y, x + w, y + tr, tr);
+    ctx.lineTo(x + w, y + h - br); ctx.arcTo(x + w, y + h, x + w - br, y + h, br);
+    ctx.lineTo(x + bl, y + h); ctx.arcTo(x, y + h, x, y + h - bl, bl);
+    ctx.lineTo(x, y + tl); ctx.arcTo(x, y, x + tl, y, tl);
+    ctx.closePath();
+  }
 
   function dibujarCupon(c) {
-    return Promise.all([esperarFuentes(), cargarImg("img/logo.webp")]).then(function (r) {
+    return Promise.all([esperarFuentes(), cargarImg("img/straven-logo-crema.png")]).then(function (r) {
       var logo = r[1];
-      var W = 1080, H = 1350, F = FUENTE;
-      var mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      var W = 1080, H = 1350;
+      var NEGRO = "#161616", CREMA = "#fff3e3", NARANJA = "#e17e50", TURQ = "#24939e", TURQ_CLARO = "#6cc7cf";
       var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       var ctx = cv.getContext("2d");
       function sp(v) { if (ctx.letterSpacing !== undefined) ctx.letterSpacing = v; }
-
-      ctx.fillStyle = "#0a0a0a"; ctx.fillRect(0, 0, W, H);
-      var g = ctx.createRadialGradient(100, 60, 0, 100, 60, 760);
-      g.addColorStop(0, "rgba(166,255,26,.22)"); g.addColorStop(1, "rgba(166,255,26,0)");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-      // Tarjeta
-      var x = 70, y = 70, w = W - 140, h = H - 140, L = x + 60, TW = w - 120;
-      rr(ctx, x, y, w, h, 48);
-      var cg = ctx.createLinearGradient(x, y, x + w * .5, y + h * .6);
-      cg.addColorStop(0, "#1b2a08"); cg.addColorStop(.5, "#151515");
-      ctx.fillStyle = cg; ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = "#3a4a16"; ctx.stroke();
       ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
 
-      // Logo + kicker
-      if (logo) { var lw = 250, lh = lw * logo.height / logo.width; ctx.drawImage(logo, L, y + 55, lw, lh); }
-      ctx.fillStyle = "#a6ff1a"; ctx.font = "800 26px " + F; ctx.textAlign = "right"; sp("4px");
-      ctx.fillText("CUPÓN PERSONAL", x + w - 60, y + 105);
-      sp("0px"); ctx.textAlign = "left";
+      ctx.fillStyle = NEGRO; ctx.fillRect(0, 0, W, H);
 
-      // SPIKE DAY 12·12
-      ctx.fillStyle = "#f6f6f6"; ctx.font = "800 118px " + F; sp("-3px");
-      ctx.fillText("SPIKE DAY", L, y + 262);
-      ctx.fillStyle = "#a6ff1a"; ctx.font = "800 168px " + F; sp("-5px");
-      ctx.fillText("12·12", L - 4, y + 420);
-      sp("0px");
+      // Tarjeta de doble borde (crema): borde fino exterior + borde grueso interior
+      ctx.strokeStyle = CREMA;
+      ctx.lineWidth = 3; rr(ctx, 36, 36, W - 72, H - 72, 66); ctx.stroke();
+      ctx.lineWidth = 6; rr(ctx, 60, 60, W - 120, H - 120, 48); ctx.stroke();
 
-      // Estrella
-      ctx.save();
-      ctx.translate(x + w - 165, y + 345); ctx.rotate(-9 * Math.PI / 180);
-      ctx.shadowColor = "rgba(166,255,26,.5)"; ctx.shadowBlur = 40;
-      burst(ctx, 0, 0, 108, 89, 14); ctx.fillStyle = "#a6ff1a"; ctx.fill();
-      ctx.shadowBlur = 0; ctx.fillStyle = "#0a0a0a"; ctx.textAlign = "center";
-      ctx.font = "800 20px " + F; ctx.fillText("DESC.", 0, -30);
-      ctx.font = "800 46px " + F; sp("-2px"); ctx.fillText("5%+3%", 0, 20);
-      sp("0px"); ctx.font = "800 17px " + F; ctx.fillText("EFECTIVO", 0, 50);
-      ctx.restore(); ctx.textAlign = "left";
+      var L = 110, R = W - 110, TW = R - L;
+
+      // Logo crema + antetítulo naranja
+      if (logo) ctx.drawImage(logo, L, 100, 250, 250 * logo.height / logo.width);
+      ctx.fillStyle = NARANJA; ctx.font = "26px " + FK; ctx.textAlign = "right"; sp("3px");
+      ctx.fillText("CUPÓN PERSONAL", R, 148); sp("0px"); ctx.textAlign = "left";
+
+      // Titular: línea corta + palabra clave grande (Bold 15, mayúsculas, interlineado .95)
+      ctx.fillStyle = CREMA; ctx.font = "104px " + FB;
+      ctx.fillText("SPIKE DAY", L, 290);
+      ctx.font = "196px " + FB;
+      ctx.fillText("12·12", L - 4, 452);
+
+      // Pleca turquesa (SemiBold Italic 20, crema)
+      var plecaTxt = "Sábado 12 de diciembre · Solo en tienda física";
+      ctx.font = "30px " + FI;
+      var pw = Math.min(ctx.measureText(plecaTxt).width + 44, TW);
+      ctx.fillStyle = TURQ; ctx.fillRect(L, 482, pw, 54);
+      ctx.fillStyle = CREMA; ctx.fillText(plecaTxt, L + 22, 482 + 37);
 
       // Promoción
-      ctx.fillStyle = "#f6f6f6"; ctx.font = "800 62px " + F; sp("-1px");
-      ctx.fillText("5% DE DESCUENTO", L, y + 505); sp("0px");
-      ctx.fillStyle = "#a6ff1a"; ctx.font = "800 31px " + F;
-      ctx.fillText("+ 3% ADICIONAL PAGANDO EN EFECTIVO", L, y + 553);
-      ctx.fillStyle = "#a6a6a6"; ctx.font = "600 31px " + F;
-      ctx.fillText("En paquetes o docenas", L, y + 597);
+      ctx.fillStyle = CREMA; ctx.font = "70px " + FB;
+      ctx.fillText("5% DE DESCUENTO", L, 624);
+      ctx.fillStyle = NARANJA; ctx.font = "32px " + FS;
+      ctx.fillText("+ 3% ADICIONAL PAGANDO EN EFECTIVO", L, 674);
+      ctx.fillStyle = CREMA; ctx.globalAlpha = .88; ctx.font = "30px " + FK;
+      ctx.fillText("En paquetes o docenas", L, 718); ctx.globalAlpha = 1;
 
       // Nombre
-      ctx.fillStyle = "#707070"; ctx.font = "800 23px " + F; sp("4px");
-      ctx.fillText("A NOMBRE DE", L, y + 662); sp("0px");
+      ctx.fillStyle = NARANJA; ctx.font = "24px " + FK; sp("3px");
+      ctx.fillText("A NOMBRE DE", L, 786); sp("0px");
       var nombre = c.nombre.toUpperCase(), fs, ls;
-      for (fs = 76; fs >= 28; fs -= 4) {
-        ctx.font = "800 " + fs + "px " + F; ls = lineas(ctx, nombre, TW);
+      for (fs = 72; fs >= 30; fs -= 4) {
+        ctx.font = fs + "px " + FB; ls = lineas(ctx, nombre, TW);
         if (ls.length === 1 || (ls.length === 2 && fs <= 56)) break;
       }
       ls = ls.slice(0, 2);
-      ctx.fillStyle = "#f6f6f6";
-      ls.forEach(function (t, i) { ctx.fillText(t, L, y + 662 + 14 + fs + i * (fs + 8)); });
+      ctx.fillStyle = CREMA;
+      ls.forEach(function (t, i) { ctx.fillText(t, L, 786 + 14 + fs + i * (fs + 8)); });
 
-      // Código (posición fija: cabe nombre de 1 o 2 líneas)
-      ctx.fillStyle = "#707070"; ctx.font = "800 23px " + F; sp("4px");
-      ctx.fillText("TU CÓDIGO", L, y + 840); sp("0px");
-      var cf = 124;
-      do { ctx.font = "800 " + cf + "px " + mono; cf -= 4; } while (ctx.measureText(c.codigo).width > TW && cf > 60);
-      ctx.fillStyle = "#a6ff1a"; ctx.fillText(c.codigo, L - 2, y + 840 + 90);
-
-      // Línea punteada + muescas
-      var ty = y + 972;
-      ctx.setLineDash([16, 12]); ctx.lineWidth = 3; ctx.strokeStyle = "#272727";
-      ctx.beginPath(); ctx.moveTo(x + 40, ty); ctx.lineTo(x + w - 40, ty); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = "#0a0a0a"; ctx.strokeStyle = "#3a4a16"; ctx.lineWidth = 3;
-      [x, x + w].forEach(function (cx) { ctx.beginPath(); ctx.arc(cx, ty, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
-      ctx.fillStyle = "#0a0a0a";
-      ctx.fillRect(x - 40, ty - 28, 38, 56); ctx.fillRect(x + w + 2, ty - 28, 38, 56);
+      // Código: tarjeta crema con la esquina firma (inferior izquierda muy redondeada)
+      var cy = 930, ch = 132;
+      ctx.fillStyle = CREMA; rr4(ctx, L, cy, TW, ch, [20, 20, 20, 84]); ctx.fill();
+      ctx.fillStyle = NEGRO; ctx.font = "22px " + FS; sp("3px");
+      ctx.fillText("TU CÓDIGO", L + 40, cy + 38); sp("0px");
+      var cf = 92;
+      do { ctx.font = cf + "px " + FB; cf -= 4; } while (ctx.measureText(c.codigo).width > TW - 80 && cf > 40);
+      ctx.fillText(c.codigo, L + 38, cy + 112);
 
       // Pie: vigencia, tienda, WhatsApp y letras pequeñas
-      ctx.fillStyle = "#f6f6f6"; ctx.font = "800 26px " + F;
-      ctx.fillText("VÁLIDO SOLO EL SÁBADO 12 DE DICIEMBRE EN TIENDA FÍSICA", L, ty + 52);
-      ctx.fillStyle = "#a6a6a6"; ctx.font = "600 27px " + F;
-      ctx.fillText(SPIKE.DIRECCION, L, ty + 94);
-      ctx.fillStyle = "#a6ff1a"; ctx.font = "800 27px " + F;
-      ctx.fillText("WhatsApp STRAVEN: " + SPIKE.WHATSAPP, L, ty + 132);
-      ctx.fillStyle = "#707070"; ctx.font = "500 21px " + F;
-      ctx.fillText("No aplica sobre promociones o liquidaciones ya activas.", L, ty + 178);
-      ctx.fillText("Un cupón por persona. Presenta este cupón en caja.", L, ty + 205);
+      ctx.fillStyle = CREMA; ctx.font = "25px " + FS;
+      ctx.fillText("VÁLIDO SOLO EL SÁBADO 12 DE DICIEMBRE EN TIENDA FÍSICA", L, 1116);
+      ctx.font = "25px " + FK; ctx.globalAlpha = .9;
+      ctx.fillText(SPIKE.DIRECCION, L, 1154); ctx.globalAlpha = 1;
+      ctx.fillStyle = TURQ_CLARO; ctx.font = "25px " + FS;
+      ctx.fillText("WhatsApp STRAVEN: " + SPIKE.WHATSAPP, L, 1192);
+      ctx.fillStyle = CREMA; ctx.globalAlpha = .62; ctx.font = "19px " + FK;
+      ctx.fillText("No aplica sobre promociones o liquidaciones ya activas.", L, 1236);
+      ctx.fillText("Un cupón por persona. Presenta este cupón en caja.", L, 1262); ctx.globalAlpha = 1;
       return cv;
     });
   }
